@@ -107,6 +107,33 @@ nav em{font-style:normal;background:var(--no);color:#fff;border-radius:8px;paddi
 .sn{flex:0 0 40px;height:40px;font-size:12px}
 .tag{font-size:11px;font-weight:700;border-radius:8px;padding:1px 8px;background:#f0eee8;color:var(--sub)}.tag.ok{background:#e3f1e6;color:var(--ok)}.tag.now{background:var(--soft);color:var(--acc)}
 .wl{display:flex;flex-wrap:wrap;gap:4px;margin:2px 0 10px}.wl a{font-size:12px;background:#faf9f6;border:1px solid var(--line);border-radius:10px;padding:1px 8px;cursor:pointer}
+
+:root{--bg:#f5f6f7;--card:#fff;--ink:#16181c;--sub:#8a8f98;--line:#eceef1;--acc:#14897f;--soft:#e8f4f2}
+body{letter-spacing:-.3px}
+h1{font-size:26px;font-weight:800}
+.card{border:0;border-radius:20px;padding:20px;margin:14px 0;box-shadow:0 1px 2px rgba(16,24,40,.04),0 4px 16px rgba(16,24,40,.04)}
+.card.flat{padding:14px 18px}
+.today{border-top:0}
+.btn{border-radius:16px;padding:16px}
+.tq{background:#f5f6f7;font-weight:600}
+.key{border-left:0;background:var(--soft);border-radius:14px}
+.rhy i{background:#f1f2f4;border-radius:8px}
+.note{background:var(--soft);color:var(--acc);font-weight:600;text-align:center}
+.bar{height:5px;background:#eceef1;border-radius:5px;overflow:hidden;margin-top:8px}.bar i{display:block;height:100%;background:var(--c,var(--acc));border-radius:5px}
+.mo{background:#fff;border-radius:18px;margin:10px 0;box-shadow:0 1px 2px rgba(16,24,40,.04),0 4px 16px rgba(16,24,40,.04);overflow:hidden}
+.mh{display:flex;align-items:center;gap:14px;padding:16px 18px;cursor:pointer}
+.mn{flex:0 0 34px;height:34px;border-radius:11px;background:var(--c);color:#fff;font-style:normal;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:15px}
+.mt{flex:1;min-width:0}.mt b{font-size:16px}.mt .bar{margin-top:7px}
+.mh em{font-style:normal;font-size:13px;color:var(--sub);min-width:38px;text-align:right}
+.mw{padding:0 18px 10px}
+.wk{display:flex;align-items:center;gap:10px;padding:12px 0;border-top:1px solid var(--line);cursor:pointer}
+.wk div{flex:1;min-width:0}.wk b{font-size:14px;display:block}.wk span{font-size:12px;color:var(--sub)}
+.wk em{font-style:normal;font-size:12px;color:var(--sub)}.wk em.ok{color:var(--acc);font-weight:800}
+.days{background:#f7f8f9;border-radius:12px;padding:4px 12px;margin:0 0 10px}
+.dl{font-size:14px;padding:9px 0;border-bottom:1px solid var(--line)}.dl:last-child{border:0}
+.dl span{width:36px;color:var(--sub);font-weight:700;font-size:12px}.dl.dn span{color:var(--acc)}.dl.tn{font-weight:700}.dl.tn span{color:var(--ink)}
+nav{background:rgba(255,255,255,.9);border-top:0;box-shadow:0 -1px 0 rgba(16,24,40,.05)}
+nav button{font-size:11px;padding:9px 0 11px}
 </style>
 </head>
 <body>
@@ -197,7 +224,7 @@ const kindOf=d=>{if(d===365)return "1년 마무리";const r=d%7;return r===1?"�
 const dayTitle=d=>{if(D[d])return D[d].t;if(d===365)return "1년 마무리";const w=W[weekOf(d)],r=d%7;return r===1?w[2]:r===6?"주간 정리: "+w[0]:r===0?w[4]:w[3][r-2]};
 const POST=Array.from({length:53},()=>[]);W.forEach((w,i)=>{if(w)w[5].forEach(p=>POST[p].push(i))});
 const wname=w=>`${w}주 ${W[w][0]}`;
-const ICON={home:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',rev:'<path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3"/><path d="M18 3v4h-4M6 21v-4h4"/>',map:'<path d="M9 4l-6 2v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/>',note:'<path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h5"/>'};
+const ICON={home:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',rev:'<path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3"/><path d="M18 3v4h-4M6 21v-4h4"/>',map:'<path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1.2"/><circle cx="4.5" cy="12" r="1.2"/><circle cx="4.5" cy="18" r="1.2"/>',note:'<path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h5"/>'};
 const ico=k=>`<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICON[k]}</svg>`;
 
 let S={done:{},rev:[],streak:0,last:null,off:0,pass:{},grad:0,tries:{}};
@@ -215,7 +242,7 @@ const IV=[3,7,30,90],ROLE=["확인","적용","함정"],WARM=3;
 let tab="home",L=null,R=null,K=null,open={},mapView="tree";
 const $=id=>document.getElementById(id);
 
-function nav(){const due=dueList().length;const it=[["home","오늘"],["map","지도"],["note","노트"]];
+function nav(){const due=dueList().length;const it=[["home","오늘"],["map","목차"],["note","노트"]];
   $("nav").innerHTML=it.map(i=>`<button class="${tab===i[0]&&!L&&!R&&!K?"on":""}" onclick="go('${i[0]}')">${ico(i[0])}<span>${i[1]}${i[0]==="note"&&due?` <em>${due}</em>`:""}</span></button>`).join("")}
 function go(t){tab=t;L=null;R=null;K=null;render();scrollTo(0,0)}
 function render(){nav();if(L)return renderLesson();if(R)return renderReview();if(K)return renderCheck();({home:renderHome,map:renderMap,note:renderNote})[tab]()}
@@ -237,17 +264,15 @@ function renderHome(){
   if(pendCheck){h+=`<div class="card today" style="--c:${M[pendCheck].col}"><div class="lb">${pendCheck}월 도달 점검</div><h2>${M[pendCheck].name}을(를) 마쳤어요</h2>
     <div class="can">${M[pendCheck].can}</div><div class="sub">10문항(이번 달 7 + 지난달까지 3) 중 8개 이상이면 통과, ${pendCheck+1}월이 열립니다.${S.tries[pendCheck]?` · 지금까지 ${S.tries[pendCheck]}회 응시`:""}</div>
     <button class="btn" onclick="startCheck(${pendCheck})">도달 점검 시작<span>약 5분</span></button></div>`}
-  else{h+=`<div class="card today" style="--c:${M[m].col}">${loc(n)}<div class="wq">이번 주 질문<b>${W[weekOf(n)][1]}</b></div>${rhythm(n)}`;
+  else{h+=`<div class="card today" style="--c:${M[m].col}">${loc(n)}${rhythm(n)}`;
     if(m>u)h+=`<div class="note">${u}월 도달 점검을 통과하면 열립니다.</div>`;
-    else if(x){const warm=Math.min(due,WARM);h+=`<div class="tday">Day ${n} · ${kindOf(n)}${x.th?" · "+x.th:""}</div><h2>${x.t}</h2><div class="tq">${x.q}</div>
-      <div class="plan">${warm?`<span>복습 ${warm}문제</span><b>+</b>`:""}<span>새 개념 1</span><b>+</b><span>문제 3</span><b>+</b><span>${C.act}</span></div>
+    else if(x){const warm=Math.min(due,WARM);h+=`<div class="tday">Day ${n}</div><h2>${x.t}</h2><div class="tq">${x.q}</div>
       ${doneToday?`<div class="note">오늘 몫 완료</div>`:""}
       <button class="btn" onclick="startLesson(${n})">${doneToday?"다음 날 미리 하기":"시작하기"}<span>약 ${10+warm}분</span></button>`}
     else h+=`<div class="note">1년 과정을 모두 마쳤어요.</div>`;
     h+=`</div>`}
   if(due>WARM)h+=`<div class="card row2"><div><b>밀린 복습 ${due-WARM}문제</b></div><button class="btn sm ghost" onclick="startReview()">더 풀기</button></div>`;
-  h+=`<div class="card" style="--c:${M[m].col}"><div class="lb">${m}월 도달 목표 · ${M[m].name}</div><div class="can">${M[m].can}</div><div class="gbar thin"><i style="width:${mPct(m)}%;background:${M[m].col}"></i></div>
-    <div class="mini"><span>오래 기억한 문제 <b>${S.grad}</b></span><span>복습 중 <b>${S.rev.length}</b></span><span>통과한 달 <b>${Object.keys(S.pass).length}</b>/12</span></div></div>`;
+  h+=`<div class="card flat"><div class="row2"><span class="sub">${m}월 ${M[m].name}</span><span class="sub">${mPct(m)}%</span></div><div class="bar" style="--c:${M[m].col}"><i style="width:${mPct(m)}%"></i></div></div>`;
   $("app").innerHTML=h}
 
 /* ===== 수업: 복습 워밍업 → 설명 → 문제 3 → 활동 → 연결 ===== */
@@ -333,28 +358,18 @@ let openM={};
 function jump(w){mapView="tree";openM={};openM[monthOfW(w)]=true;open={};open[w]=true;render();setTimeout(()=>{const e=document.getElementById("w"+w);if(e)e.scrollIntoView({block:"center"})},0)}
 const wDays=w=>{const a=[];for(let d=w*7-6;d<=w*7;d++)a.push(d);if(w===52)a.push(365);return a};
 const wDone=w=>wDays(w).filter(d=>S.done[d]).length;
-function weekRow(w){const m=monthOfW(w),n=nextDay(),u=unlocked(),ds=wDays(w),dn=wDone(w);let h=`<div class="li u" id="w${w}" onclick="open[${w}]=!open[${w}];render()"><span><i class="dot" style="background:${M[m].col}"></i>${wname(w)}<small>${W[w][1]}</small><span class="gbar thin" style="display:block;width:120px;margin-top:5px"><i style="width:${dn/ds.length*100}%;background:${M[m].col}"></i></span></span><em>${dn===ds.length?"달성":dn+"/"+ds.length}</em></div>`;
-  if(open[w]){h+=`<div class="ud"><div class="pp"><span>바탕</span>${W[w][5].length?W[w][5].map(p=>`<a onclick="event.stopPropagation();jump(${p})">${wname(p)}</a>`).join(""):"없음"}</div>
-    <div class="pp"><span>쓰이는 곳</span>${POST[w].length?POST[w].map(p=>`<a onclick="event.stopPropagation();jump(${p})">${wname(p)}</a>`).join(""):"—"}</div>${C.CROSS[w]?`<div class="pp"><span>다른 과목</span>${C.CROSS[w]}</div>`:""}`;
-    for(const d of ds){const can=D[d]&&d<=n&&monthOf(d)<=u;h+=`<div class="dl ${can?"":"lock"}" onclick="${can?`startLesson(${d})`:""}"><span>${S.done[d]?"완료":d===n?"오늘":d}</span>${dayTitle(d)}</div>`}
-    h+=`</div>`}return h}
+function weekRow(w){const n=nextDay(),u=unlocked(),ds=wDays(w),dn=wDone(w),full=dn===ds.length;
+  let h=`<div class="wk" id="w${w}" onclick="open[${w}]=!open[${w}];render()"><div><b>${wname(w)}</b><span>${W[w][1]}</span></div><em class="${full?"ok":""}">${full?"✓":dn+"/"+ds.length}</em></div>`;
+  if(open[w]){h+=`<div class="days">`;for(const d of ds){const can=D[d]&&d<=n&&monthOf(d)<=u;
+    h+=`<div class="dl ${can?"":"lock"} ${S.done[d]?"dn":""} ${d===n?"tn":""}" onclick="${can?`startLesson(${d})`:""}"><span>${d}</span>${dayTitle(d)}</div>`}h+=`</div>`}
+  return h}
 function goM(m){mapView="tree";openM={};openM[m]=true;render();setTimeout(()=>{const e=document.getElementById("m"+m);if(e)e.scrollIntoView({block:"start"})},0)}
-function renderMap(){
-  let h=`<div class="hd"><h1>지도</h1></div><div class="seg"><button class="${mapView==="tree"?"on":""}" onclick="mapView='tree';render()">구조</button><button class="${mapView==="list"?"on":""}" onclick="mapView='list';render()">52주 달성도</button></div>`;
-  if(mapView==="tree"){const u=unlocked();
-    C.PARTS.forEach(p=>{h+=`<div class="part"><b>${p[0]}</b><span>${p[1]}</span></div>`;
-      p[2].forEach(m=>{const T=M[m],st=S.pass[m]?"통과":m<=u?"진행 중":"잠김",on=openM[m];
-        h+=`<div class="stg" id="m${m}" style="--c:${T.col}"><div class="sn">${m}월</div><div class="sb"><div style="cursor:pointer" onclick="openM[${m}]=!openM[${m}];render()"><div class="row2"><b>${T.name}</b><span class="tag ${S.pass[m]?"ok":m<=u?"now":""}">${st}</span></div>
-        <div class="can">${T.can}</div><div class="why">${T.why}</div>
-        <div class="row2"><div class="gbar thin" style="flex:1;margin:0"><i style="width:${mPct(m)}%;background:${T.col}"></i></div><span class="sub">${mPct(m)}% ${on?"▴":"▾"}</span></div></div>`;
-        if(on){h+=`<div style="margin-top:8px">`;for(let w=T.w[0];w<=T.w[1];w++)h+=weekRow(w);h+=`</div>`}
-        h+=`</div></div>`})});}
-  else{const n=nextDay();let g="";for(let d=1;d<=365;d++)g+=`<i style="background:${M[monthOf(d)].col}" class="${S.done[d]?"d":""} ${d===n?"now":""}"></i>`;
-    let wk=0;for(let w=1;w<=52;w++)if(wDone(w)===wDays(w).length)wk++;
-    h+=`<div class="card"><div class="row2"><b>달성한 주 ${wk}/52</b><span class="sub">끝낸 날 ${doneCount()}/365</span></div><div class="grid" style="margin-top:10px">${g}</div></div>`;
-    h+=`<div class="card"><div class="lb">달별 달성도</div>`;
-    for(let m=1;m<=12;m++){let wd=0;for(let w=M[m].w[0];w<=M[m].w[1];w++)if(wDone(w)===wDays(w).length)wd++;
-      h+=`<div class="li u" onclick="goM(${m})"><span style="flex:1"><i class="dot" style="background:${M[m].col}"></i>${m}월 ${M[m].name}<span class="gbar thin" style="display:block;margin-top:5px"><i style="width:${mPct(m)}%;background:${M[m].col}"></i></span></span><em>${wd}/${M[m].w[1]-M[m].w[0]+1}주 · ${mPct(m)}%</em></div>`}
+function renderMap(){const u=unlocked();let wk=0;for(let w=1;w<=52;w++)if(wDone(w)===wDays(w).length)wk++;
+  let h=`<div class="hd"><h1>목차</h1><div class="stats"><span><b>${wk}</b>/52주</span></div></div>`;
+  for(let m=1;m<=12;m++){const T=M[m],on=openM[m],lock=m>u,pc=mPct(m);
+    h+=`<div class="mo ${on?"on":""}" id="m${m}" style="--c:${T.col}"><div class="mh" onclick="openM[${m}]=!openM[${m}];render()">
+      <i class="mn">${m}</i><div class="mt"><b>${T.name}</b><div class="bar"><i style="width:${pc}%"></i></div></div><em>${S.pass[m]?"✓":lock?"잠김":pc+"%"}</em></div>`;
+    if(on){h+=`<div class="mw">`;for(let w=T.w[0];w<=T.w[1];w++)h+=weekRow(w);h+=`</div>`}
     h+=`</div>`}
   $("app").innerHTML=h}
 
